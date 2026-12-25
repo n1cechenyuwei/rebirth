@@ -1,0 +1,8 @@
+# Godot's local cache and imported translations
+.godot/
+*.translation
+export_credentials.cfg
+
+# Local editor downloads and exported builds
+/.tools/
+/builds/
