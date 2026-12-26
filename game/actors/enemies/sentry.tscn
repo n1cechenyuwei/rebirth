@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/sentry.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://actors/enemies/sentry_visual.gd" id="2_visual"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="3_health"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(22, 46)
+
+[node name="Sentry" type="Node2D"]
+script = ExtResource("1_enemy")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_visual")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -23)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_health")
+side = 1
+maximum = 70
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("Shape_body")

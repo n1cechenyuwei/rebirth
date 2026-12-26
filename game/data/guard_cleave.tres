@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/attack.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+windup = 37
+active = 7
+recovery = 48
+damage = 25
+reach = 62.0
+advance = 0.0
+heavy = true

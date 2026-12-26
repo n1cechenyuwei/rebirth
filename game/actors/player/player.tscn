@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://actors/player/player.gd" id="1_player"]
+[ext_resource type="Resource" path="res://data/movement.tres" id="2_movement"]
+[ext_resource type="Script" path="res://actors/player/player_visual.gd" id="3_visual"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="4_health"]
+[ext_resource type="PackedScene" path="res://combat/melee.tscn" id="5_blade"]
+
+[sub_resource type="RectangleShape2D" id="Rectangle_body"]
+size = Vector2(18, 44)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
+floor_snap_length = 3.0
+script = ExtResource("1_player")
+movement = ExtResource("2_movement")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("Rectangle_body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("3_visual")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -22)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_health")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("Rectangle_body")
+
+[node name="Melee" parent="." instance=ExtResource("5_blade")]

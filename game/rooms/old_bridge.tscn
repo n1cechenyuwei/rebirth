@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://rooms/old_bridge.gd" id="1_bridge"]
+[ext_resource type="Script" path="res://rooms/art/old_city.gd" id="2_city"]
+[ext_resource type="Script" path="res://rooms/bridge_art.gd" id="3_art"]
+[ext_resource type="Script" path="res://rooms/beacon.gd" id="4_beacon"]
+
+[node name="Bridge" type="Node2D"]
+script = ExtResource("1_bridge")
+guard_spawns = Array[Vector2i]([Vector2i(548, 280), Vector2i(1318, 224)])
+stone = Array[Rect2i]([Rect2i(0, 280, 244, 104), Rect2i(244, 224, 128, 160), Rect2i(372, 280, 260, 104), Rect2i(632, 224, 108, 160), Rect2i(740, 280, 90, 104), Rect2i(830, 224, 128, 160), Rect2i(958, 280, 166, 104), Rect2i(1124, 224, 252, 160), Rect2i(1376, 168, 160, 216)])
+wood = Array[Rect2i]([Rect2i(408, 168, 144, 9), Rect2i(766, 168, 96, 9), Rect2i(1004, 168, 80, 9), Rect2i(1216, 168, 106, 9)])
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="City" type="Node2D" parent="Sky"]
+script = ExtResource("2_city")
+
+[node name="Scenery" type="Node2D" parent="."]
+script = ExtResource("3_art")
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(96, 280)
+
+[node name="SentryPost" type="Marker2D" parent="."]
+position = Vector2(1070, 168)
+
+[node name="Beacon" type="Node2D" parent="."]
+position = Vector2(1480, 168)
+script = ExtResource("4_beacon")

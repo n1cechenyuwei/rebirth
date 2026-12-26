@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://combat/melee.gd" id="1_melee"]
+
+[node name="Melee" type="Area2D"]
+collision_layer = 16
+collision_mask = 32
+monitoring = false
+monitorable = false
+script = ExtResource("1_melee")
